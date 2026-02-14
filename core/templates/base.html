@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE HTML>
+<html>
+    {% include 'partials/header.html' %}
+
+    <body class="is-preload">
+
+        {% include 'partials/sidebar.html' %}
+
+        <div id="wrapper">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        {% include 'partials/footer.html' %}
+
+        
+
+    </body>
+</html>

@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ana Sayfa - Hyperspace{% endblock %}
+
+{% block content %}
+
+    <section id="intro" class="wrapper style1 fullscreen fade-up">
+        <div class="inner">
+            <h1>Hyperspace</h1>
+            <p>Django ile güçlendirilmiş, dinamik ve modern bir web sitesi.<br />
+            Hizmetlerimiz ve blog yazılarımızı aşağıda keşfedebilirsiniz.</p>
+            <ul class="actions">
+                <li><a href="#one" class="button scrolly">Blog Yazıları</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="one" class="wrapper style2 spotlights">
+        
+        {% for post in latest_posts %}
+        <section>
+            <a href="{% url 'post_detail' post.slug %}" class="image">
+                {% if post.image %}
+                    <img src="{{ post.image }}" alt="{{ post.title }}" data-position="center center" />
+                {% else %}
+                    <img src="{% static 'assets/images/pic01.jpg' %}" alt="" data-position="center center" />
+                {% endif %}
+            </a>
+            
+            <div class="content">
+                <div class="inner">
+                    <h2>{{ post.title }}</h2>
+                    <p>{{ post.content|truncatechars:150 }}</p>
+                    
+                    <p style="font-size: 0.8em; opacity: 0.7; margin-bottom: 1em;">
+                        {{ post.created_at|date:"d M Y" }} | {{ post.author.username }}
+                    </p>
+
+                    <ul class="actions">
+                        <li><a href="{% url 'post_detail' post.slug %}" class="button">Haberi Oku</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        {% empty %}
+        <section>
+            <div class="content">
+                <div class="inner">
+                    <h2>Henüz Blog Yazısı Yok</h2>
+                    <p>Admin panelinden yeni yazılar eklediğinizde burada görünecektir.</p>
+                </div>
+            </div>
+        </section>
+        {% endfor %}
+
+    </section>
+
+    <section id="two" class="wrapper style3 fade-up">
+        <div class="inner">
+            <h2>Neler Yapıyoruz?</h2>
+            <p>Size sunduğumuz profesyonel çözümlerimize göz atın.</p>
+            
+            <div class="features">
+                {% for service in featured_services %} 
+                <section>
+                    <span class="icon solid major {{ service.icon_class }}"></span>
+                    
+                    <h3>
+                        <a href="{% url 'service_detail' service.slug %}">
+                            {{ service.title }}
+                        </a>
+                    </h3>
+                    
+                    <p>{{ service.description|truncatechars:100 }}</p>
+                    
+                    <ul class="actions">
+                        <li>
+                            <a href="{% url 'service_detail' service.slug %}" class="button small">Detay</a>
+                        </li>
+                    </ul>
+                </section>
+                {% empty %}
+                    <p>Henüz öne çıkan bir hizmet eklenmedi.</p>
+                {% endfor %}
+            </div>
+
+            <ul class="actions">
+                <li><a href="{% url 'service_list' %}" class="button">Tüm Hizmetleri Gör</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="three" class="wrapper style1 fade-up">
+        <div class="inner">
+            <h2>İletişim</h2>
+            
+            {% if messages %}
+                <div style="margin-bottom: 20px; padding: 10px; border-radius: 5px;">
+                    {% for message in messages %}
+                        <div class="{{ message.tags }}" style="background-color: #4CAF50; color: white; padding: 10px;">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <p>Bizimle iletişime geçmek için formu doldurabilirsiniz.</p>
+            <div class="split style1">
+                <section>
+                    <form method="post" action="#three"> {% csrf_token %} <div class="fields">
+                            <div class="field half">
+                                <label for="name">İsim</label>
+                                <input type="text" name="name" id="name" required />
+                            </div>
+                            <div class="field half">
+                                <label for="email">E-posta</label>
+                                <input type="email" name="email" id="email" required />
+                            </div>
+                            <div class="field">
+                                <label for="message">Mesajınız</label>
+                                <textarea name="message" id="message" rows="5" required></textarea>
+                            </div>
+                        </div>
+                        <ul class="actions">
+                            <li><button type="submit" class="button submit">Gönder</button></li>
+                        </ul>
+                    </form>
+                </section>
+                <section>
+                    <ul class="contact">
+                        <li>
+                            <h3>Adres</h3>
+                            <span>12345 Teknoloji Yolu<br />İstanbul, TR 34000</span>
+                        </li>
+                        <li>
+                            <h3>E-posta</h3>
+                            <a href="mailto:iletisim@hyperspace.com">iletisim@hyperspace.com</a>
+                        </li>
+                        <li>
+                            <h3>Sosyal Medya</h3>
+                            <ul class="icons">
+                                <li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+                                <li><a href="#" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </section>
+                <section>
+                    <ul class="contact">
+                        <li>
+                            <h3>Adres</h3>
+                            <span>12345 Teknoloji Yolu<br />İstanbul, TR 34000</span>
+                        </li>
+                        <li>
+                            <h3>E-posta</h3>
+                            <a href="#">iletisim@hyperspace.com</a>
+                        </li>
+                        <li>
+                            <h3>Sosyal Medya</h3>
+                            <ul class="icons">
+                                <li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+                                <li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
+                                <li><a href="#" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

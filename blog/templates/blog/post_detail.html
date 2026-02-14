@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} - Blog Detay{% endblock %}
+
+{% block content %}
+
+    <section id="main" class="wrapper">
+        <div class="inner">
+            
+            <h1 class="major">{{ post.title }}</h1>
+            
+            <p style="color: #a0a0a0; font-style: italic; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 1em;">
+                <span class="icon solid fa-user"></span> {{ post.author.username }} &nbsp;&nbsp;|&nbsp;&nbsp; 
+                <span class="icon solid fa-calendar"></span> {{ post.created_at|date:"d F Y" }}
+            </p>
+
+            <div style="margin-bottom: 2em;">
+                <span class="icon solid major fa-file-alt" style="font-size: 4em; color: #5dd692;"></span>
+            </div>
+
+            <div class="content">
+                {{ post.content|linebreaks }}
+            </div>
+
+            <br />
+            
+            <ul class="actions">
+                <li><a href="{% url 'post_list' %}" class="button">Blog Listesine Dön</a></li>
+            </ul>
+
+        </div>
+    </section>
+
+{% endblock %}

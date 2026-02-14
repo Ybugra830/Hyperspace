@@ -1,0 +1,20 @@
+# Python derleme dosyaları (Gereksiz kalabalık)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Sanal Ortam Klasörün (Bunu github'a yüklemeyiz, çok şişirir)
+h_env/
+venv/
+env/
+
+# Veritabanı (İçinde deneme verilerin var, yüklenmemeli)
+db.sqlite3
+
+# GİZLİ ŞİFRELER (EN ÖNEMLİ KISIM BURASI)
+.env
+
+# VS Code veya Editör ayarları
+.vscode/
+.idea/
+.DS_Store

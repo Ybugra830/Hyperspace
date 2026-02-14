@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ service.title }} - Detay{% endblock %}
+
+{% block content %}
+
+    <section id="main" class="wrapper">
+        <div class="inner">
+            
+            <h1 class="major">{{ service.title }}</h1>
+            
+            <div style="margin-bottom: 2em;">
+                <span class="icon solid major {{ service.icon_class }}" style="font-size: 4em; color: #d65d96;"></span>
+            </div>
+
+            <div class="content">
+                {{ service.description|linebreaks }}
+            </div>
+
+            <br />
+            <ul class="actions">
+                <li><a href="{% url 'service_list' %}" class="button">Listeye Dön</a></li>
+            </ul>
+
+        </div>
+    </section>
+
+{% endblock %}
